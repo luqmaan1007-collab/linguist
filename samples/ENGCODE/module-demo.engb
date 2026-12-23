@@ -1,2 +1,7 @@
-include "../stdlib/console/welcome.eng"
-say "The application continues after the module."
+# ENGCODE binary-module source example
+# This .engb file uses the same English-first source syntax.
+function initialise_module
+say "ENGCODE module initialised."
+finish function
+
+call initialise_module
