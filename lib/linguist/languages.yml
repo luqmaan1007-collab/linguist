@@ -9277,10 +9277,10 @@ xBase:
   language_id: 421
 ENGCODE:
   type: programming
-  extensions:
-    - ".eng"
-    - ".engb"
   color: "#00ff88"
+  extensions:
+  - ".eng"
+  - ".engb"
   ace_mode: text
-  interpreters:
-    - engcode
+  tm_scope: source.engcode
+  language_id: 759737443    - engcode
