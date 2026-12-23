@@ -2058,28 +2058,6 @@ Emacs Lisp:
   codemirror_mode: commonlisp
   codemirror_mime_type: text/x-common-lisp
   language_id: 102
-EmberScript:
-  type: programming
-  color: "#FFF4F3"
-  extensions:
-  - ".em"
-  - ".emberscript"
-  tm_scope: source.coffee
-  ace_mode: coffee
-  codemirror_mode: coffeescript
-  codemirror_mime_type: text/x-coffeescript
-  language_id: 103
-EmberScript:
-  type: programming
-  color: "#FFF4F3"
-  extensions:
-  - ".em"
-  - ".emberscript"
-  tm_scope: source.coffee
-  ace_mode: coffee
-  codemirror_mode: coffeescript
-  codemirror_mime_type: text/x-coffeescript
-  language_id: 103
 ENGCODE:
   type: programming
   color: "#00ff88"
@@ -2089,6 +2067,28 @@ ENGCODE:
   ace_mode: text
   tm_scope: source.engcode
   language_id: 759737443
+EmberScript:
+  type: programming
+  color: "#FFF4F3"
+  extensions:
+  - ".em"
+  - ".emberscript"
+  tm_scope: source.coffee
+  ace_mode: coffee
+  codemirror_mode: coffeescript
+  codemirror_mime_type: text/x-coffeescript
+  language_id: 103
+EmberScript:
+  type: programming
+  color: "#FFF4F3"
+  extensions:
+  - ".em"
+  - ".emberscript"
+  tm_scope: source.coffee
+  ace_mode: coffee
+  codemirror_mode: coffeescript
+  codemirror_mime_type: text/x-coffeescript
+  language_id: 103
 Erlang:
   type: programming
   color: "#B83998"
