@@ -2022,13 +2022,6 @@ Elvish:
   tm_scope: source.elvish
   color: "#55BB55"
   language_id: 570996448
-Elvish Transcript:
-  type: programming
-  group: Elvish
-  ace_mode: text
-  tm_scope: source.elvish-transcript
-  color: "#55BB55"
-  language_id: 452025714
 ENGCODE:
   type: programming
   color: "#00ff88"
@@ -2040,6 +2033,13 @@ ENGCODE:
   interpreters:
   - engcode
   language_id: 759737443
+Elvish Transcript:
+  type: programming
+  group: Elvish
+  ace_mode: text
+  tm_scope: source.elvish-transcript
+  color: "#55BB55"
+  language_id: 452025714
 Emacs Lisp:
   type: programming
   tm_scope: source.emacs.lisp
