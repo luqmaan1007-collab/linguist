@@ -1,0 +1,26 @@
+# THE LAST LIGHT — 3D exploration game scene
+use Web
+use Game
+use Graphics3D
+
+window "THE LAST LIGHT"
+canvas 1280 720
+game first person horror
+multiplayer 8
+room "echoes-below"
+fog #11151d
+speed 4.2
+spawn 0 1.7 9
+objective "Find all three lantern fragments, then reach the old gate."
+
+model ghost "https://3d.verdagris.com/assets/character-ghost/model.glb" 1.8 0 -19 2.5
+model skeleton "https://3d.verdagris.com/assets/character-skeleton/model.glb" -5 0 -28 2.8
+
+shard -3 1.1 -7
+shard 4 1.1 -19
+shard -2 1.1 -32
+exit 0 0 -39
+
+wall -12 0 -18 1 4 48 #303533
+wall 12 0 -18 1 4 48 #303533
+wall 0 0 -43 25 4 1 #303533
