@@ -25,6 +25,9 @@ jobs:
           submodules: false
           fetch-depth: 0
 
+      - name: Initialize CodeMirror test dependency
+        run: git submodule update --init --depth 1 vendor/CodeMirror
+
       - name: Install native dependencies
         run: |
           sudo apt-get update
