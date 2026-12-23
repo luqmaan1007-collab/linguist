@@ -15,13 +15,15 @@ concurrency:
 
 jobs:
   validate:
-    name: Generate language ID and run Linguist tests
+    name: Register grammar and validate ENGCODE
     runs-on: ubuntu-latest
     steps:
-      - name: Check out contribution branch
+      - name: Check out contribution branch and submodules
         uses: actions/checkout@v4
         with:
           ref: add-engcode-language
+          submodules: recursive
+          fetch-depth: 0
 
       - name: Install native dependencies
         run: |
@@ -34,19 +36,34 @@ jobs:
           ruby-version: '3.3'
           bundler-cache: true
 
-      - name: Generate missing Linguist language IDs
+      - name: Move sample documentation out of the language samples directory
+        run: |
+          if [ -f samples/ENGCODE/README.md ]; then
+            mkdir -p docs
+            mv samples/ENGCODE/README.md docs/ENGCODE-SAMPLES.md
+          fi
+
+      - name: Register the ENGCODE TextMate grammar
+        run: |
+          if [ ! -d vendor/grammars/engcode-grammar ]; then
+            script/add-grammar https://github.com/luqmaan1007-collab/engcode-grammar
+          else
+            echo "ENGCODE grammar submodule is already registered."
+          fi
+
+      - name: Generate Linguist language IDs
         run: bundle exec script/update-ids
 
-      - name: Commit generated language IDs
+      - name: Commit grammar registration and generated metadata
         run: |
-          if ! git diff --quiet -- lib/linguist/languages.yml; then
+          if ! git diff --quiet || [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add lib/linguist/languages.yml
-            git commit -m "Generate missing Linguist language IDs"
-            git push
+            git add -A
+            git commit -m "Register ENGCODE grammar and update metadata"
+            git push origin HEAD:add-engcode-language
           else
-            echo "All language IDs are already generated."
+            echo "No generated changes to commit."
           fi
 
       - name: Run Linguist test suite
