@@ -25,6 +25,11 @@ jobs:
           submodules: false
           fetch-depth: 0
 
+      - name: Fetch upstream history required by repository tests
+        run: |
+          git remote add upstream https://github.com/github-linguist/linguist.git
+          git fetch --no-tags upstream main
+
       - name: Initialize CodeMirror test dependency
         run: git submodule update --init --depth 1 vendor/CodeMirror
 
