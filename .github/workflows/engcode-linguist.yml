@@ -25,10 +25,14 @@ jobs:
           submodules: false
           fetch-depth: 0
 
-      - name: Fetch upstream history required by repository tests
+      - name: Fetch historical commits required by Rugged repository tests
         run: |
           git remote add upstream https://github.com/github-linguist/linguist.git
-          git fetch --no-tags upstream main
+          git fetch --no-tags upstream '+refs/heads/*:refs/remotes/upstream/*'
+          git fetch --no-tags upstream 01d6b9c637a7a6581fe456c600725b68f355b295 72a89fc9dcd3585250056ab591f9d7e2411d5fa1 7ee006cbcb2d7261f9e648510a684ee9ac64126b
+          git cat-file -e 01d6b9c637a7a6581fe456c600725b68f355b295^{commit}
+          git cat-file -e 72a89fc9dcd3585250056ab591f9d7e2411d5fa1^{commit}
+          git cat-file -e 7ee006cbcb2d7261f9e648510a684ee9ac64126b^{commit}
 
       - name: Initialize CodeMirror test dependency
         run: git submodule update --init --depth 1 vendor/CodeMirror
