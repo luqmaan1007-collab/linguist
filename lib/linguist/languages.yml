@@ -2029,6 +2029,17 @@ Elvish Transcript:
   tm_scope: source.elvish-transcript
   color: "#55BB55"
   language_id: 452025714
+ENGCODE:
+  type: programming
+  color: "#00ff88"
+  extensions:
+  - ".eng"
+  - ".engb"
+  ace_mode: text
+  tm_scope: source.engcode
+  interpreters:
+  - engcode
+  language_id: 759737443
 Emacs Lisp:
   type: programming
   tm_scope: source.emacs.lisp
@@ -2058,15 +2069,6 @@ Emacs Lisp:
   codemirror_mode: commonlisp
   codemirror_mime_type: text/x-common-lisp
   language_id: 102
-ENGCODE:
-  type: programming
-  color: "#00ff88"
-  extensions:
-  - ".eng"
-  - ".engb"
-  ace_mode: text
-  tm_scope: source.engcode
-  language_id: 759737443
 EmberScript:
   type: programming
   color: "#FFF4F3"
@@ -9311,14 +9313,3 @@ xBase:
   tm_scope: source.harbour
   ace_mode: text
   language_id: 421
-ENGCODE:
-  type: programming
-  color: "#00ff88"
-  extensions:
-  - ".eng"
-  - ".engb"
-  tm_scope: source.engcode
-  ace_mode: text
-  interpreters:
-  - engcode
-  language_id: 759737443
