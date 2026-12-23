@@ -497,6 +497,9 @@
 [submodule "vendor/grammars/elvish"]
 	path = vendor/grammars/elvish
 	url = https://github.com/elves/elvish.git
+[submodule "vendor/grammars/engcode-grammar"]
+	path = vendor/grammars/engcode-grammar
+	url = https://github.com/luqmaan1007-collab/engcode-grammar.git
 [submodule "vendor/grammars/factor"]
 	path = vendor/grammars/factor
 	url = https://github.com/slavapestov/factor

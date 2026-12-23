@@ -1,0 +1,41 @@
+current directory: /home/runner/work/linguist/linguist/vendor/bundle/ruby/3.3.0/gems/charlock_holmes-0.7.9/ext/charlock_holmes
+/opt/hostedtoolcache/Ruby/3.3.14/x64/bin/ruby extconf.rb
+checking for pkg-config for icu-i18n... [" ", "", "-licui18n -licuuc -licudata"]
+checking for pkg-config for icu-io... [" ", "", "-licuio -licui18n -licuuc -licudata"]
+checking for pkg-config for icu-uc... [" ", "", "-licuuc -licudata"]
+checking for -licui18n... yes
+checking for unicode/ucnv.h... yes
+checking for -lz... yes
+checking for -licuuc... yes
+checking for -licudata... yes
+checking for icu that requires explicit C++ version flag... no
+Static linking is disabled.
+creating Makefile
+
+current directory: /home/runner/work/linguist/linguist/vendor/bundle/ruby/3.3.0/gems/charlock_holmes-0.7.9/ext/charlock_holmes
+make DESTDIR\= sitearchdir\=./.gem.20261223-3139-ch3t9p sitelibdir\=./.gem.20261223-3139-ch3t9p clean
+
+current directory: /home/runner/work/linguist/linguist/vendor/bundle/ruby/3.3.0/gems/charlock_holmes-0.7.9/ext/charlock_holmes
+make DESTDIR\= sitearchdir\=./.gem.20261223-3139-ch3t9p sitelibdir\=./.gem.20261223-3139-ch3t9p
+compiling converter.c
+compiling encoding_detector.c
+compiling ext.c
+compiling transliterator.cpp
+In file included from /opt/hostedtoolcache/Ruby/3.3.14/x64/include/ruby-3.3.0/ruby/internal/stdbool.h:31,
+                 from /opt/hostedtoolcache/Ruby/3.3.14/x64/include/ruby-3.3.0/ruby/backward/2/bool.h:22,
+                 from /opt/hostedtoolcache/Ruby/3.3.14/x64/include/ruby-3.3.0/ruby/defines.h:74,
+                 from /opt/hostedtoolcache/Ruby/3.3.14/x64/include/ruby-3.3.0/ruby/ruby.h:25,
+                 from /opt/hostedtoolcache/Ruby/3.3.14/x64/include/ruby-3.3.0/ruby.h:38,
+                 from common.h:9,
+                 from transliterator.cpp:1:
+/usr/include/c++/15/cstdbool:50:6: warning: #warning "<cstdbool> is deprecated in C++17, remove the #include" [-Wcpp]
+   50 | #    warning "<cstdbool> is deprecated in C++17, remove the #include"
+      |      ^~~~~~~
+linking shared-object charlock_holmes/charlock_holmes.so
+
+current directory: /home/runner/work/linguist/linguist/vendor/bundle/ruby/3.3.0/gems/charlock_holmes-0.7.9/ext/charlock_holmes
+make DESTDIR\= sitearchdir\=./.gem.20261223-3139-ch3t9p sitelibdir\=./.gem.20261223-3139-ch3t9p install
+/usr/bin/install -c -m 0755 charlock_holmes.so ./.gem.20261223-3139-ch3t9p/charlock_holmes
+
+current directory: /home/runner/work/linguist/linguist/vendor/bundle/ruby/3.3.0/gems/charlock_holmes-0.7.9/ext/charlock_holmes
+make DESTDIR\= sitearchdir\=./.gem.20261223-3139-ch3t9p sitelibdir\=./.gem.20261223-3139-ch3t9p clean
