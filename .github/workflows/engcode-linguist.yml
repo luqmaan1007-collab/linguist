@@ -1,0 +1,56 @@
+name: ENGCODE Linguist validation
+
+on:
+  push:
+    branches:
+      - add-engcode-language
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engcode-linguist-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Generate language ID and run Linguist tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out contribution branch
+        uses: actions/checkout@v4
+        with:
+          ref: add-engcode-language
+
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libicu-dev libgit2-dev cmake pkg-config
+
+      - name: Set up Ruby and install gems
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Generate missing Linguist language IDs
+        run: bundle exec script/update-ids
+
+      - name: Commit generated language IDs
+        run: |
+          if ! git diff --quiet -- lib/linguist/languages.yml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add lib/linguist/languages.yml
+            git commit -m "Generate missing Linguist language IDs"
+            git push
+          else
+            echo "All language IDs are already generated."
+          fi
+
+      - name: Run Linguist test suite
+        run: bundle exec rake test
+
+      - name: Run classifier cross-validation
+        run: bundle exec script/cross-validation --test
