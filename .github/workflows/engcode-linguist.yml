@@ -18,11 +18,11 @@ jobs:
     name: Register grammar and validate ENGCODE
     runs-on: ubuntu-latest
     steps:
-      - name: Check out contribution branch and submodules
+      - name: Check out contribution branch without unrelated submodules
         uses: actions/checkout@v4
         with:
           ref: add-engcode-language
-          submodules: recursive
+          submodules: false
           fetch-depth: 0
 
       - name: Install native dependencies
